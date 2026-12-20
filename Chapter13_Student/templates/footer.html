@@ -1,0 +1,26 @@
+<?php // Chapter 13: Shared footer and administrator navigation. ?>
+</main>
+<footer class="site-footer">
+    <nav aria-label="Account navigation">
+        <?php
+    // Wrote an if/else statement using is_administrator() to link login/logout, add quote, view favorites, and view all quotes to application
+    if (is_administrator()) {
+        echo '<a href="add_quote.php">Add Quote</a> | ';
+        echo '<a href="view_quotes.php">View All Quotes</a> | ';
+        echo '<a href="view_favorites.php">View Favorites</a> | ';
+        echo '<a href="logout.php">Logout</a>';
+    } else {
+        echo '<a href="login.php">Login</a>';
+    }
+    ?>
+    </nav>
+    <?php // Displayed name and year ?>
+    <p>Content &copy;
+        <?= escape_html($name ?? 'Your Name') ?>
+        <?= date('Y') ?>
+    </p>
+</footer>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+# Do not commit local credentials if you have added any below.
+.env
+*.local.php
+.DS_Store

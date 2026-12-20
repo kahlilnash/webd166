@@ -1,0 +1,43 @@
+Chapter 13 Final Project — YOUR NAME: Kahlil Nash
+GitHub Repository URL: https://github.com/kahlilnash/WEBD166
+
+Database — What did you import and test?
+
+I imported the SQL database and quotes table structure (with columns for id, quote, source, favorite, and date_entered) into phpMyAdmin / MySQL and verified the connection through includes/db_connect.php. I also tested the full CRUD operations (Create, Read, Update, Delete) across add_quote.php, view_quotes.php, view_favorites.php, edit_quote.php, and delete_quote.php using mysqli prepared statements.
+
+Variables — Where did you assign and display your name?
+
+I assigned my name in includes/functions.php and displayed it inside the copyright <p> tag using <?= escape_html($name ?? 'Your Name') ?>.
+
+Code comments — What did you change and comment on?
+
+I replaced // TODO: placeholders with inline and single-line comments explaining what the completed code does:
+	• In add_quote.php, I documented the case-insensitive preg_replace() filter.
+	• In templates/footer.html, I added comments explaining the is_administrator() conditional navigation block and the copyright name/year output.
+	• In view_favorites.php, I updated the comment above the while loop to describe populating the two-dimensional $results array with mysqli_fetch_assoc().
+
+Strings — How did you handle BADWORD in both files?
+
+In both add_quote.php and edit_quote.php, I used $quote = preg_replace('/badword/i', '*******', $quote); right after validating non-empty input and before binding the string to the SQL query. The /i pattern modifier ensures any capitalization (BADWORD, badword, BadWord) is replaced with seven asterisks (*******).
+
+Control structures — How does the Login/Logout link change?
+
+In templates/footer.html, an if / else statement calls is_administrator(). When it returns true (logged in), it outputs links for Add Quote, View All Quotes, View Favorites, and Logout but when it returns false (logged out), the else block displays only the Login link. Clicking Logout runs logout.php, which clears $_SESSION['administrator'] with unset() and rotates the PHPSESSID session cookie via session_regenerate_id(true), immediately reverting the footer link to Login and blocking access to admin-only pages.
+
+Arrays — How did you build and display $results?
+
+In view_favorites.php, I initialized $results = []; and used a while ($row = mysqli_fetch_assoc($result)) loop to append each associative row array ($results[] = $row;), forming a two-dimensional array. I also checked if (count($results) > 0) and used a foreach ($results as $row) loop to render each quotation and source inside an HTML <table>, escaping each value with escape_html().
+
+Cookies and sessions — How did you test each?
+
+When logging in via login.php with admin@example.com and classdemo, session_regenerate_id(true) issues a fresh PHPSESSID session cookie and sets $_SESSION['administrator'] = true before redirecting to index.php. I logged in and tested all CRUD features to ensure logged in users could make changes. I logged out and ensured that logged out users couldn't access admin features.
+
+Functions — How did you display the current year?
+
+In templates/footer.html, I used PHP’s built-in date('Y') function (<?= date('Y') ?>) to dynamically output the four-digit current year (2026).
+
+Testing — Which features worked? What did you fix?
+
+I worked on prepared statements (INSERT, SELECT, UPDATE, DELETE), input validation (checking non-empty fields and positive integer IDs), HTML escaping (escape_html()), and POST confirmation for deletions all functioned properly. I implemented the missing BADWORD censoring filter in add_quote.php and edit_quote.php, built out the admin/guest navigation logic and copyright display in templates/footer.html, and completed the while loop to populate and render the 2D array in view_favorites.php.
+
+What I learned: I connected all the pieces to building a website with PHP and SQL.
